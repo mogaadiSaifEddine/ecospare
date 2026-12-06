@@ -1,9 +1,18 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CATEGORIES } from "@/lib/catalog";
+import { latestListings } from "@/lib/listings/queries";
+import { ListingCard } from "@/components/listing/ListingCard";
+
+const STEPS = [
+  { n: 1, icon: "M3 7h18v10H3zM3 11h18" },
+  { n: 2, icon: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z" },
+  { n: 3, icon: "M12 8v4l3 2M12 21a9 9 0 110-18 9 9 0 010 18z" },
+  { n: 4, icon: "M5 13l4 4L19 7" },
+] as const;
 
 export default async function Home() {
-  const [t, tc] = await Promise.all([getTranslations("home"), getTranslations("categories")]);
+  const [t, tc, latest] = await Promise.all([getTranslations("home"), getTranslations("categories"), latestListings(8)]);
   return (
     <>
       <section className="bg-gradient-to-br from-brand-900 to-brand-600 text-white">
@@ -17,8 +26,9 @@ export default async function Home() {
           </form>
         </div>
       </section>
-      <section className="container-page py-8">
-        <h2 className="text-xl font-bold">{t("categories")}</h2>
+
+      <section className="container-page py-8" aria-labelledby="cat-h">
+        <h2 id="cat-h" className="text-xl font-bold">{t("categories")}</h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {CATEGORIES.map((c) => (
             <li key={c}>
@@ -28,6 +38,35 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="container-page py-4" aria-labelledby="latest-h">
+        <div className="flex items-end justify-between">
+          <h2 id="latest-h" className="text-xl font-bold">{t("latest")}</h2>
+          <Link href="/browse" className="inline-flex items-center text-sm font-semibold text-brand-700 hover:underline">{t("seeAll")} →</Link>
+        </div>
+        <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {latest.map((l, i) => (
+            <li key={l.id}><ListingCard listing={l} priority={i < 2} /></li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="escrow" className="container-page scroll-mt-20 py-10" aria-labelledby="escrow-h">
+        <h2 id="escrow-h" className="text-xl font-bold">{t("escrowTitle")}</h2>
+        <ol className="mt-4 grid gap-3 md:grid-cols-4">
+          {STEPS.map((s) => (
+            <li key={s.n} className="card p-4">
+              <div className="flex items-center gap-2">
+                <span className="grid size-9 place-items-center rounded-full bg-brand-100 text-brand-800">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={s.icon} /></svg>
+                </span>
+                <h3 className="font-semibold">{s.n}. {t(`step${s.n}Title`)}</h3>
+              </div>
+              <p className="mt-2 text-sm text-slate-600">{t(`step${s.n}Text`)}</p>
+            </li>
+          ))}
+        </ol>
       </section>
     </>
   );
