@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "tagline": "Pièces PC d'occasion, paiement protégé",
+    "description": "Achetez et vendez des pièces PC d'occasion en Tunisie : cartes graphiques, processeurs, RAM, SSD… Catalogue structuré, preuves d'état et paiement séquestre."
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "main": "Navigation principale",
+    "mobile": "Navigation mobile",
+    "home": "Accueil",
+    "browse": "Parcourir",
+    "sell": "Vendre",
+    "messages": "Messages",
+    "orders": "Commandes",
+    "admin": "Admin",
+    "account": "Mon compte",
+    "profile": "Mon profil public",
+    "myListings": "Mes annonces",
+    "signIn": "Connexion",
+    "signOut": "Déconnexion",
+    "search": "Rechercher",
+    "searchPlaceholder": "RTX 3060, Ryzen 5, SSD 1 To…",
+    "switchLanguage": "Switch to English"
+  },
+  "footer": {
+    "about": "La place de marché tunisienne des pièces PC d'occasion, avec paiement protégé.",
+    "howItWorks": "Comment ça marche",
+    "browse": "Parcourir",
+    "sell": "Vendre",
+    "madeIn": "Fait en Tunisie"
+  },
+  "login": {
+    "title": "Connexion",
+    "subtitle": "Recevez un lien de connexion par e-mail, sans mot de passe.",
+    "email": "Adresse e-mail",
+    "magicLink": "Recevoir le lien",
+    "sending": "Envoi…",
+    "sent": "Vérifiez votre boîte mail : un lien de connexion vous a été envoyé.",
+    "google": "Continuer avec Google",
+    "errorGeneric": "La connexion a échoué. Réessayez.",
+    "devTitle": "Connexion de développement (désactivée en production)",
+    "devSubmit": "Se connecter instantanément",
+    "errors": {
+      "invalidEmail": "Saisissez une adresse e-mail valide.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "failed": "Impossible d'envoyer le lien. Réessayez."
+    }
+  },
+  "home": {
+    "heroTitle": "Les pièces PC d'occasion, sans mauvaise surprise",
+    "heroText": "Achetez et vendez GPU, CPU, RAM et SSD partout en Tunisie. Votre argent reste bloqué jusqu'à ce que la pièce fonctionne.",
+    "searchCta": "Rechercher",
+    "categories": "Catégories",
+    "latest": "Dernières annonces",
+    "seeAll": "Tout voir",
+    "escrowTitle": "Comment fonctionne le paiement protégé",
+    "step1Title": "Vous payez",
+    "step1Text": "Carte, e-Dinar ou wallet. L'argent est bloqué par Ecospare, pas envoyé au vendeur.",
+    "step2Title": "Le vendeur expédie",
+    "step2Text": "Par coursier (numéro de suivi) ou en main propre avec un code de remise à 4 chiffres.",
+    "step3Title": "Vous testez 72 h",
+    "step3Text": "Montez la pièce. Si elle ne correspond pas à l'annonce, ouvrez un litige.",
+    "step4Title": "Le vendeur est payé",
+    "step4Text": "Après votre confirmation (ou 72 h sans litige), le vendeur reçoit son paiement."
+  },
+  "categories": {
+    "GPU": "Cartes graphiques",
+    "CPU": "Processeurs",
+    "RAM": "Mémoire RAM",
+    "SSD": "SSD",
+    "HDD": "Disques durs",
+    "MOTHERBOARD": "Cartes mères",
+    "PSU": "Alimentations"
+  },
+  "conditions": {
+    "NEW_SEALED": "Neuf scellé",
+    "LIKE_NEW": "Comme neuf",
+    "GOOD": "Bon état",
+    "FAIR": "État correct",
+    "FOR_PARTS": "Pour pièces"
+  }
+}

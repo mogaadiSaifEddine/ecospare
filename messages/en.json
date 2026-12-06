@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "tagline": "Used PC parts, protected payments",
+    "description": "Buy and sell used PC parts in Tunisia: graphics cards, CPUs, RAM, SSDs… Structured catalog, condition evidence and escrow payments."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "main": "Main navigation",
+    "mobile": "Mobile navigation",
+    "home": "Home",
+    "browse": "Browse",
+    "sell": "Sell",
+    "messages": "Messages",
+    "orders": "Orders",
+    "admin": "Admin",
+    "account": "My account",
+    "profile": "My public profile",
+    "myListings": "My listings",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "search": "Search",
+    "searchPlaceholder": "RTX 3060, Ryzen 5, 1TB SSD…",
+    "switchLanguage": "Passer en français"
+  },
+  "footer": {
+    "about": "Tunisia's marketplace for used PC parts, with protected payments.",
+    "howItWorks": "How it works",
+    "browse": "Browse",
+    "sell": "Sell",
+    "madeIn": "Made in Tunisia"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Get a sign-in link by email — no password needed.",
+    "email": "Email address",
+    "magicLink": "Send me a link",
+    "sending": "Sending…",
+    "sent": "Check your inbox: we've sent you a sign-in link.",
+    "google": "Continue with Google",
+    "errorGeneric": "Sign-in failed. Please try again.",
+    "devTitle": "Development login (disabled in production)",
+    "devSubmit": "Sign in instantly",
+    "errors": {
+      "invalidEmail": "Enter a valid email address.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "failed": "Couldn't send the link. Please try again."
+    }
+  },
+  "home": {
+    "heroTitle": "Used PC parts, no nasty surprises",
+    "heroText": "Buy and sell GPUs, CPUs, RAM and SSDs anywhere in Tunisia. Your money is held until the part works.",
+    "searchCta": "Search",
+    "categories": "Categories",
+    "latest": "Latest listings",
+    "seeAll": "See all",
+    "escrowTitle": "How protected payment works",
+    "step1Title": "You pay",
+    "step1Text": "Card, e-Dinar or wallet. Ecospare holds the money — it doesn't go to the seller yet.",
+    "step2Title": "The seller ships",
+    "step2Text": "By courier (with tracking) or in person with a 4-digit handover code.",
+    "step3Title": "You test for 72 h",
+    "step3Text": "Install the part. If it doesn't match the listing, open a dispute.",
+    "step4Title": "The seller gets paid",
+    "step4Text": "Once you confirm (or 72 h pass without a dispute), the seller receives the payout."
+  },
+  "categories": {
+    "GPU": "Graphics cards",
+    "CPU": "Processors",
+    "RAM": "Memory",
+    "SSD": "SSDs",
+    "HDD": "Hard drives",
+    "MOTHERBOARD": "Motherboards",
+    "PSU": "Power supplies"
+  },
+  "conditions": {
+    "NEW_SEALED": "New, sealed",
+    "LIKE_NEW": "Like new",
+    "GOOD": "Good",
+    "FAIR": "Fair",
+    "FOR_PARTS": "For parts"
+  }
+}
