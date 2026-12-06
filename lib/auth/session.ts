@@ -19,7 +19,7 @@ export async function requireUser(next?: string): Promise<User> {
   return user;
 }
 
-export const isStaff = (u: Pick<User, "role"> | null | undefined) => u?.role === "MODERATOR" || u?.role === "ADMIN";
+export { isStaff, isAdmin } from "./roles";
 
 export async function requireRole(roles: Role[]): Promise<User> {
   const user = await requireUser();
