@@ -174,7 +174,12 @@
     "send": "Send",
     "report": "Report listing",
     "reportPrompt": "Why are you reporting this listing?",
-    "reported": "Thanks, moderators will review this listing."
+    "reported": "Thanks, moderators will review this listing.",
+    "staffTitle": "Moderation",
+    "staffRevoke": "Revoke Tested badge",
+    "staffRestore": "Restore Tested badge",
+    "staffRemove": "Remove listing",
+    "staffConfirm": "Remove this listing?"
   },
   "listingStatus": {
     "DRAFT": "Draft",
@@ -379,7 +384,9 @@
     "OTP_EXPIRED": "Code expired. Request a new one.",
     "OTP_TOO_MANY": "Too many attempts. Request a new code.",
     "OTP_WRONG": "Wrong code.",
-    "ALREADY_VERIFIED": "Already verified."
+    "ALREADY_VERIFIED": "Already verified.",
+    "CANNOT_CHANGE_SELF": "You can't change your own account.",
+    "CATALOG_DUPLICATE": "This model already exists."
   },
   "checkout": {
     "title": "Secure checkout",
@@ -584,5 +591,131 @@
     "reviews": "Reviews ({count})",
     "noReviews": "No reviews yet.",
     "starsAria": "{n} out of 5"
+  },
+  "admin": {
+    "title": "Admin",
+    "empty": "Nothing to handle. 🎉",
+    "confirm": "Confirm this action?",
+    "save": "Save",
+    "saved": "Saved.",
+    "nav": {
+      "overview": "Overview",
+      "moderation": "Moderation",
+      "disputes": "Disputes",
+      "users": "Users",
+      "catalog": "Catalog",
+      "fees": "Fees",
+      "audit": "Audit log"
+    },
+    "queues": {
+      "title": "To handle",
+      "disputes": "Open disputes",
+      "messages": "Flagged messages",
+      "reports": "Reported listings",
+      "ids": "IDs to verify"
+    },
+    "stats": {
+      "title": "Stats",
+      "gmv30": "GMV (30 days)",
+      "gmvAll": "GMV (all time)",
+      "revenue": "Ecospare revenue",
+      "revenueSub": "commissions + protection fees",
+      "disputeRate": "Dispute rate",
+      "orders": "Orders",
+      "activeListings": "Live listings",
+      "users": "Users",
+      "byStatus": "Orders by status",
+      "ordersCount": "{count, plural, one {# completed order} other {# completed orders}}",
+      "disputesCount": "{count, plural, one {# dispute} other {# disputes}}"
+    },
+    "moderation": {
+      "messages": "Flagged messages ({count})",
+      "reports": "Reported listings ({count})",
+      "openThread": "Open conversation",
+      "markReviewed": "Reviewed, fine",
+      "dismiss": "Dismiss",
+      "revokeTested": "Revoke “Tested”",
+      "restoreTested": "Restore “Tested”",
+      "remove": "Remove listing"
+    },
+    "disputes": {
+      "open": "Open disputes ({count})",
+      "parties": "Buyer: {buyer} · Seller: {seller}",
+      "openedOn": "Opened {date}",
+      "evidence": "Evidence",
+      "history": "Order history",
+      "viewListing": "View listing",
+      "decision": "Decision",
+      "refundBuyer": "Refund the buyer",
+      "releaseSeller": "Release payment to the seller",
+      "relist": "Put the listing back online",
+      "notes": "Reason for the decision (visible to both parties)",
+      "resolve": "Confirm decision",
+      "stuck": "Stuck shipments ({count})",
+      "stuckHelp": "Orders shipped more than 7 days ago without a delivery confirmation.",
+      "forceDeliver": "Mark delivered",
+      "resolved": "Recently resolved",
+      "item": "Part",
+      "by": "By",
+      "date": "Date",
+      "refund": "Refund",
+      "release": "Released"
+    },
+    "users": {
+      "pendingIds": "IDs to verify ({count})",
+      "joined": "joined {date}",
+      "idDocument": "ID document of {name}",
+      "approve": "Approve",
+      "reject": "Reject",
+      "title": "Users",
+      "search": "Name or email",
+      "searchBtn": "Search",
+      "user": "User",
+      "role": "Role",
+      "status": "Status",
+      "sales": "Sales",
+      "actions": "Actions",
+      "banned": "Banned",
+      "verified": "Verified",
+      "ban": "Ban",
+      "unban": "Unban"
+    },
+    "catalog": {
+      "new": "Add a model",
+      "models": "Models ({count})",
+      "guide": "Guide",
+      "listings": "{count, plural, one {# listing} other {# listings}}",
+      "category": "Category",
+      "brand": "Brand",
+      "name": "Model name",
+      "guidePrice": "Guide price (TND)",
+      "specs": "Specifications (JSON)",
+      "create": "Create model"
+    },
+    "fees": {
+      "title": "Fees and rules",
+      "help": "Apply to new orders. Existing orders keep their amounts.",
+      "fields": {
+        "commissionPct": "Seller commission (%)",
+        "commissionMinTnd": "Minimum commission (TND)",
+        "protectionPct": "Buyer protection (%)",
+        "protectionFixedTnd": "Buyer protection fixed (TND)",
+        "shippingTnd": "Courier shipping (TND)",
+        "codMaxTnd": "Cash on delivery limit (TND)",
+        "releaseHours": "Confirmation window (hours)",
+        "newSellerHoldHours": "New seller payout hold (hours)",
+        "newSellerSalesThreshold": "New seller: sales below"
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "help": "Payouts, refunds and admin actions (last 200 entries).",
+      "when": "When",
+      "who": "By",
+      "action": "Action",
+      "entity": "Entity",
+      "data": "Details",
+      "system": "System"
+    }
   }
 }

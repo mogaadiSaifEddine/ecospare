@@ -174,7 +174,12 @@
     "send": "Envoyer",
     "report": "Signaler l'annonce",
     "reportPrompt": "Pourquoi signalez-vous cette annonce ?",
-    "reported": "Merci, la modération va examiner l'annonce."
+    "reported": "Merci, la modération va examiner l'annonce.",
+    "staffTitle": "Modération",
+    "staffRevoke": "Retirer le badge Testée",
+    "staffRestore": "Rétablir le badge Testée",
+    "staffRemove": "Retirer l'annonce",
+    "staffConfirm": "Retirer cette annonce ?"
   },
   "listingStatus": {
     "DRAFT": "Brouillon",
@@ -379,7 +384,9 @@
     "OTP_EXPIRED": "Code expiré. Demandez-en un nouveau.",
     "OTP_TOO_MANY": "Trop d'essais. Demandez un nouveau code.",
     "OTP_WRONG": "Code incorrect.",
-    "ALREADY_VERIFIED": "Déjà vérifié."
+    "ALREADY_VERIFIED": "Déjà vérifié.",
+    "CANNOT_CHANGE_SELF": "Vous ne pouvez pas modifier votre propre compte.",
+    "CATALOG_DUPLICATE": "Ce modèle existe déjà."
   },
   "checkout": {
     "title": "Paiement sécurisé",
@@ -584,5 +591,131 @@
     "reviews": "Avis ({count})",
     "noReviews": "Pas encore d'avis.",
     "starsAria": "{n} sur 5"
+  },
+  "admin": {
+    "title": "Administration",
+    "empty": "Rien à traiter. 🎉",
+    "confirm": "Confirmer cette action ?",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "nav": {
+      "overview": "Vue d'ensemble",
+      "moderation": "Modération",
+      "disputes": "Litiges",
+      "users": "Utilisateurs",
+      "catalog": "Catalogue",
+      "fees": "Frais",
+      "audit": "Journal d'audit"
+    },
+    "queues": {
+      "title": "À traiter",
+      "disputes": "Litiges ouverts",
+      "messages": "Messages signalés",
+      "reports": "Annonces signalées",
+      "ids": "Identités à vérifier"
+    },
+    "stats": {
+      "title": "Statistiques",
+      "gmv30": "Volume d'affaires (30 j)",
+      "gmvAll": "Volume d'affaires (total)",
+      "revenue": "Revenus Ecospare",
+      "revenueSub": "commissions + frais de protection",
+      "disputeRate": "Taux de litige",
+      "orders": "Commandes",
+      "activeListings": "Annonces en ligne",
+      "users": "Utilisateurs",
+      "byStatus": "Commandes par statut",
+      "ordersCount": "{count, plural, one {# commande terminée} other {# commandes terminées}}",
+      "disputesCount": "{count, plural, one {# litige} other {# litiges}}"
+    },
+    "moderation": {
+      "messages": "Messages signalés ({count})",
+      "reports": "Annonces signalées ({count})",
+      "openThread": "Voir la conversation",
+      "markReviewed": "Examiné, RAS",
+      "dismiss": "Classer sans suite",
+      "revokeTested": "Retirer « Testée »",
+      "restoreTested": "Rétablir « Testée »",
+      "remove": "Retirer l'annonce"
+    },
+    "disputes": {
+      "open": "Litiges ouverts ({count})",
+      "parties": "Acheteur : {buyer} · Vendeur : {seller}",
+      "openedOn": "Ouvert le {date}",
+      "evidence": "Preuve",
+      "history": "Historique de la commande",
+      "viewListing": "Voir l'annonce",
+      "decision": "Décision",
+      "refundBuyer": "Rembourser l'acheteur",
+      "releaseSeller": "Libérer le paiement au vendeur",
+      "relist": "Remettre l'annonce en ligne",
+      "notes": "Motif de la décision (visible par les deux parties)",
+      "resolve": "Valider la décision",
+      "stuck": "Expéditions bloquées ({count})",
+      "stuckHelp": "Commandes expédiées depuis plus de 7 jours sans confirmation de réception.",
+      "forceDeliver": "Marquer livrée",
+      "resolved": "Litiges récemment tranchés",
+      "item": "Pièce",
+      "by": "Par",
+      "date": "Date",
+      "refund": "Remboursement",
+      "release": "Paiement libéré"
+    },
+    "users": {
+      "pendingIds": "Identités à vérifier ({count})",
+      "joined": "inscrit le {date}",
+      "idDocument": "Pièce d'identité de {name}",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "title": "Utilisateurs",
+      "search": "Nom ou e-mail",
+      "searchBtn": "Rechercher",
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "status": "Statut",
+      "sales": "Ventes",
+      "actions": "Actions",
+      "banned": "Banni",
+      "verified": "Vérifié",
+      "ban": "Bannir",
+      "unban": "Débannir"
+    },
+    "catalog": {
+      "new": "Ajouter un modèle",
+      "models": "Modèles ({count})",
+      "guide": "Cote",
+      "listings": "{count, plural, one {# annonce} other {# annonces}}",
+      "category": "Catégorie",
+      "brand": "Marque",
+      "name": "Nom du modèle",
+      "guidePrice": "Cote (TND)",
+      "specs": "Caractéristiques (JSON)",
+      "create": "Créer le modèle"
+    },
+    "fees": {
+      "title": "Frais et règles",
+      "help": "S'appliquent aux nouvelles commandes. Les commandes existantes gardent leurs montants.",
+      "fields": {
+        "commissionPct": "Commission vendeur (%)",
+        "commissionMinTnd": "Commission minimum (TND)",
+        "protectionPct": "Protection acheteur (%)",
+        "protectionFixedTnd": "Protection acheteur fixe (TND)",
+        "shippingTnd": "Livraison coursier (TND)",
+        "codMaxTnd": "Paiement à la livraison : plafond (TND)",
+        "releaseHours": "Délai de confirmation (heures)",
+        "newSellerHoldHours": "Blocage nouveaux vendeurs (heures)",
+        "newSellerSalesThreshold": "Nouveau vendeur : ventes en dessous de"
+      }
+    },
+    "audit": {
+      "title": "Journal d'audit",
+      "help": "Versements, remboursements et actions d'administration (200 dernières entrées).",
+      "when": "Date",
+      "who": "Par",
+      "action": "Action",
+      "entity": "Objet",
+      "data": "Détails",
+      "system": "Système"
+    }
   }
 }

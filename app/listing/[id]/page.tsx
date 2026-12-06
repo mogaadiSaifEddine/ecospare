@@ -11,6 +11,8 @@ import { Gallery } from "@/components/listing/Gallery";
 import { ConditionBadge, TestedBadge, VerdictBadge } from "@/components/listing/Badges";
 import { SellerCard } from "@/components/SellerCard";
 import { ListingSlots } from "./slots";
+import { ActionButton } from "@/components/ActionButton";
+import { moderateListingAction } from "@/app/admin/actions";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -121,6 +123,16 @@ export default async function ListingPage({ params }: Props) {
             </p>
             <ListingSlots listingId={listing.id} sellerId={listing.sellerId} status={listing.status} price={Number(listing.priceTnd)} user={user ? { id: user.id } : null} />
           </section>
+          {isStaff(user) && !isOwner && (
+            <section className="card border-slate-900 p-4" aria-labelledby="mod-h" data-testid="staff-panel">
+              <h2 id="mod-h" className="font-semibold">{t("staffTitle")}</h2>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {listing.tested && <ActionButton action={moderateListingAction.bind(null, listing.id, "REVOKE_TESTED")} testId="revoke-tested">{t("staffRevoke")}</ActionButton>}
+                {listing.testedRevokedAt && <ActionButton action={moderateListingAction.bind(null, listing.id, "RESTORE_TESTED")}>{t("staffRestore")}</ActionButton>}
+                {["ACTIVE", "DRAFT"].includes(listing.status) && <ActionButton action={moderateListingAction.bind(null, listing.id, "REMOVE")} className="btn-danger" confirm={t("staffConfirm")}>{t("staffRemove")}</ActionButton>}
+              </div>
+            </section>
+          )}
           <SellerCard seller={listing.seller} />
           <section className="card p-4 text-sm text-slate-700">
             <h2 className="font-semibold">{t("protectionTitle")}</h2>
