@@ -58,7 +58,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           <section className="card p-4" aria-labelledby="timeline-h">
             <h2 id="timeline-h" className="font-bold">{t("timeline")}</h2>
             <ol className="mt-4 space-y-0">
-              {[...HAPPY_PATH, ...sidePath].map((s, i, arr) => {
+              {[...HAPPY_PATH.filter((s) => !sidePath.length || reached.has(s as never)), ...sidePath].map((s, i, arr) => {
                 const at = reached.get(s as never);
                 const current = order.status === s;
                 return (
