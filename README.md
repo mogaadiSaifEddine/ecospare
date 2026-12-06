@@ -113,22 +113,23 @@ All of them are listed with comments in [`.env.example`](.env.example). The ones
 5. **Google sign-in.** Add `https://<your-domain>/api/auth/callback/google` as an authorized redirect URI.
 6. **Payments.** Keep `PAYMENT_PROVIDER=mock` until Konnect is integrated (below).
 
-### Crons
+### Scheduled jobs (not scheduled yet)
 
-[`vercel.json`](vercel.json) declares:
+No Vercel crons are configured for now (`vercel.json` has none), so the app deploys on the Hobby plan. The job routes exist and are protected by `CRON_SECRET`:
 
-| Route | Schedule | Job |
+| Route | Intended schedule | Job |
 |---|---|---|
 | `/api/cron/release` | hourly | auto-release orders past the 72 h window, pay out sellers whose hold has ended, cancel checkouts abandoned for more than 2 h, expire offers |
-| `/api/cron/guide-prices` | daily 02:30 UTC | recompute guide prices |
+| `/api/cron/guide-prices` | daily | recompute guide prices |
 
-Vercel sends `Authorization: Bearer $CRON_SECRET` automatically when `CRON_SECRET` is set. **The Hobby plan only allows daily crons**: on Hobby, either upgrade to Pro, or change the release cron to daily and call `/api/cron/release` hourly from an external scheduler (GitHub Actions, cron-job.org, …):
+**Until something calls them, nothing happens automatically:** orders stay DELIVERED after the 72 h window until the buyer confirms or staff resolve them, payouts are not released, offers do not expire and guide prices stay at their seeded values. Call them by hand, or from any external scheduler (GitHub Actions, cron-job.org, …):
 
 ```bash
 curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://<your-domain>/api/cron/release
+curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://<your-domain>/api/cron/guide-prices
 ```
 
-The jobs are idempotent, so calling them more often is safe.
+The jobs are idempotent, so calling them more often is safe. To use Vercel Cron later, add a `crons` array to `vercel.json` (hourly schedules need the Pro plan; Hobby allows daily ones only).
 
 ### Konnect (stub)
 
@@ -154,6 +155,7 @@ scripts/        placeholder image + icon generators
 
 ## Known limitations
 
+- Scheduled jobs are not wired up (see *Scheduled jobs*).
 - Konnect is a stub (see above). Courier delivery has no real courier integration; `POST /api/webhooks/courier` is the hook for it.
 - Only the mock OTP provider ships; plug an SMS gateway into `OtpProvider`.
 - The Meilisearch adapter isn't implemented (`SEARCH_DRIVER=postgres` only).
