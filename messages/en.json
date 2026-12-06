@@ -717,5 +717,9 @@
       "data": "Details",
       "system": "System"
     }
+  },
+  "offline": {
+    "title": "You are offline",
+    "text": "Check your connection and try again. Your orders and payments are safe."
   }
 }

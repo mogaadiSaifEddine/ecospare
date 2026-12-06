@@ -717,5 +717,9 @@
       "data": "Détails",
       "system": "Système"
     }
+  },
+  "offline": {
+    "title": "Vous êtes hors ligne",
+    "text": "Vérifiez votre connexion puis réessayez. Vos commandes et paiements sont en sécurité."
   }
 }

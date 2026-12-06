@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileNav } from "@/components/MobileNav";
+import { ServiceWorker } from "@/components/ServiceWorker";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: `Ecospare — ${t("tagline")}`, template: "%s · Ecospare" },
     description: t("description"),
+    metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
     applicationName: "Ecospare",
     manifest: "/manifest.webmanifest",
     appleWebApp: { capable: true, title: "Ecospare", statusBarStyle: "default" },
@@ -42,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
           <Footer />
           <MobileNav />
+          <ServiceWorker />
         </NextIntlClientProvider>
       </body>
     </html>
