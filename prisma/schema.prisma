@@ -1,0 +1,436 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ───────────────────────── Enums ─────────────────────────
+
+enum Role {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+enum IdVerificationStatus {
+  NONE
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum Category {
+  GPU
+  CPU
+  RAM
+  SSD
+  HDD
+  MOTHERBOARD
+  PSU
+}
+
+enum Condition {
+  NEW_SEALED
+  LIKE_NEW
+  GOOD
+  FAIR
+  FOR_PARTS
+}
+
+enum ListingStatus {
+  DRAFT
+  ACTIVE
+  RESERVED
+  SOLD
+  REMOVED
+}
+
+enum OfferStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+enum Delivery {
+  COURIER
+  MEETUP
+}
+
+enum PaymentMethod {
+  CARD
+  EDINAR
+  WALLET
+  COD
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  SHIPPED
+  DELIVERED
+  DISPUTED
+  COMPLETED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentKind {
+  CHARGE
+  PAYOUT
+  REFUND
+}
+
+enum PaymentStatus {
+  PENDING
+  HELD
+  RELEASED
+  REFUNDED
+  FAILED
+}
+
+enum DisputeDecision {
+  REFUND
+  RELEASE
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+// ───────────────────────── Auth.js ─────────────────────────
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ───────────────────────── Domain ─────────────────────────
+
+model User {
+  id                   String               @id @default(cuid())
+  name                 String?
+  email                String?              @unique
+  emailVerified        DateTime?
+  image                String?
+  phone                String?
+  phoneVerifiedAt      DateTime?
+  city                 String?
+  role                 Role                 @default(USER)
+  verifiedAt           DateTime?
+  idVerificationStatus IdVerificationStatus @default(NONE)
+  idDocumentKey        String?
+  ratingAvg            Decimal              @default(0) @db.Decimal(3, 2)
+  ratingCount          Int                  @default(0)
+  completedSales       Int                  @default(0)
+  bannedAt             DateTime?
+  createdAt            DateTime             @default(now())
+
+  accounts       Account[]
+  sessions       Session[]
+  listings       Listing[]
+  offers         Offer[]
+  buyerOrders    Order[]    @relation("BuyerOrders")
+  sellerOrders   Order[]    @relation("SellerOrders")
+  reviewsWritten Review[]   @relation("ReviewAuthor")
+  reviewsGot     Review[]   @relation("ReviewTarget")
+  buyerThreads   Thread[]   @relation("ThreadBuyer")
+  sellerThreads  Thread[]   @relation("ThreadSeller")
+  messages       Message[]
+  resolved       Dispute[]  @relation("DisputeResolver")
+  auditLogs      AuditLog[]
+  reports        Report[]
+}
+
+model CatalogModel {
+  id            String   @id @default(cuid())
+  category      Category
+  brand         String
+  name          String
+  specs         Json     @default("{}")
+  guidePriceTnd Decimal  @db.Decimal(12, 3)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  listings Listing[]
+
+  @@unique([brand, name])
+  @@index([category])
+}
+
+model Listing {
+  id               String        @id @default(cuid())
+  sellerId         String
+  modelId          String
+  condition        Condition
+  priceTnd         Decimal       @db.Decimal(12, 3)
+  city             String
+  usage            String        @default("")
+  description      String        @default("")
+  photos           String[]
+  serialPhotoIndex Int           @default(0)
+  evidence         Json          @default("[]")
+  searchText       String        @default("")
+  tested           Boolean       @default(false)
+  testedRevokedAt  DateTime?
+  testedRevokedBy  String?
+  flagged          Boolean       @default(false)
+  status           ListingStatus @default(DRAFT)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  publishedAt      DateTime?
+
+  seller  User         @relation(fields: [sellerId], references: [id])
+  model   CatalogModel @relation(fields: [modelId], references: [id])
+  offers  Offer[]
+  orders  Order[]
+  threads Thread[]
+  reports Report[]
+
+  @@index([status, createdAt])
+  @@index([sellerId])
+  @@index([modelId])
+}
+
+model Offer {
+  id        String      @id @default(cuid())
+  listingId String
+  buyerId   String
+  amountTnd Decimal     @db.Decimal(12, 3)
+  status    OfferStatus @default(PENDING)
+  expiresAt DateTime
+  createdAt DateTime    @default(now())
+
+  listing Listing @relation(fields: [listingId], references: [id])
+  buyer   User    @relation(fields: [buyerId], references: [id])
+  orders  Order[]
+
+  @@index([listingId, status])
+  @@index([buyerId])
+}
+
+model Order {
+  id               String        @id @default(cuid())
+  listingId        String
+  buyerId          String
+  sellerId         String
+  offerId          String?
+  itemTnd          Decimal       @db.Decimal(12, 3)
+  protectionFeeTnd Decimal       @db.Decimal(12, 3)
+  shippingTnd      Decimal       @db.Decimal(12, 3)
+  commissionTnd    Decimal       @db.Decimal(12, 3)
+  delivery         Delivery
+  paymentMethod    PaymentMethod
+  status           OrderStatus   @default(PENDING_PAYMENT)
+  handoverCode     String?
+  shippingAddress  String?
+  trackingNumber   String?
+  createdAt        DateTime      @default(now())
+  paidAt           DateTime?
+  shippedAt        DateTime?
+  deliveredAt      DateTime?
+  releaseAt        DateTime?
+  completedAt      DateTime?
+  payoutAt         DateTime?
+  paidOutAt        DateTime?
+  relistOnRefund   Boolean       @default(true)
+
+  listing  Listing      @relation(fields: [listingId], references: [id])
+  buyer    User         @relation("BuyerOrders", fields: [buyerId], references: [id])
+  seller   User         @relation("SellerOrders", fields: [sellerId], references: [id])
+  offer    Offer?       @relation(fields: [offerId], references: [id])
+  payments Payment[]
+  dispute  Dispute?
+  reviews  Review[]
+  events   OrderEvent[]
+
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([status, releaseAt])
+  @@index([status, payoutAt])
+}
+
+model OrderEvent {
+  id        String       @id @default(cuid())
+  orderId   String
+  from      OrderStatus?
+  to        OrderStatus
+  actorId   String?
+  note      String?
+  createdAt DateTime     @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  orderId     String
+  kind        PaymentKind   @default(CHARGE)
+  provider    String
+  providerRef String?       @unique
+  amountTnd   Decimal       @db.Decimal(12, 3)
+  status      PaymentStatus @default(PENDING)
+  rawWebhook  Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+}
+
+model Dispute {
+  id           String           @id @default(cuid())
+  orderId      String           @unique
+  reason       String
+  evidence     String[]
+  decision     DisputeDecision?
+  resolvedById String?
+  notes        String?
+  createdAt    DateTime         @default(now())
+  resolvedAt   DateTime?
+
+  order      Order @relation(fields: [orderId], references: [id])
+  resolvedBy User? @relation("DisputeResolver", fields: [resolvedById], references: [id])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  orderId   String
+  authorId  String
+  targetId  String
+  stars     Int
+  text      String   @default("")
+  createdAt DateTime @default(now())
+
+  order  Order @relation(fields: [orderId], references: [id])
+  author User  @relation("ReviewAuthor", fields: [authorId], references: [id])
+  target User  @relation("ReviewTarget", fields: [targetId], references: [id])
+
+  @@unique([orderId, authorId])
+  @@index([targetId])
+}
+
+model Thread {
+  id        String   @id @default(cuid())
+  listingId String
+  buyerId   String
+  sellerId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  listing  Listing   @relation(fields: [listingId], references: [id])
+  buyer    User      @relation("ThreadBuyer", fields: [buyerId], references: [id])
+  seller   User      @relation("ThreadSeller", fields: [sellerId], references: [id])
+  messages Message[]
+
+  @@unique([listingId, buyerId])
+  @@index([sellerId])
+}
+
+model Message {
+  id         String    @id @default(cuid())
+  threadId   String
+  senderId   String
+  body       String
+  flagged    Boolean   @default(false)
+  reviewedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  sender User   @relation(fields: [senderId], references: [id])
+
+  @@index([threadId, createdAt])
+  @@index([flagged])
+}
+
+model Report {
+  id         String       @id @default(cuid())
+  listingId  String
+  reporterId String
+  reason     String
+  status     ReportStatus @default(OPEN)
+  createdAt  DateTime     @default(now())
+
+  listing  Listing @relation(fields: [listingId], references: [id])
+  reporter User    @relation(fields: [reporterId], references: [id])
+
+  @@index([status])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String
+  data      Json?
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}
+
+model PhoneOtp {
+  id        String   @id @default(cuid())
+  userId    String
+  phone     String
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
